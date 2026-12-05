@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "author": "Cindy Ceijas",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": 96.83,
+      "left": 104.62,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "mpu",
+      "top": 12.58,
+      "left": 415.72,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -6.46,
+      "left": 134.63,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled2",
+      "top": -6.46,
+      "left": 249.83,
+      "attrs": { "i2cAddress": "0x3d" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "heartRate",
+      "top": 123.5,
+      "left": 383.8,
+      "attrs": { "value": "224" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 82.8,
+      "left": -149.8,
+      "attrs": { "color": "green", "label": "NORMAL" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 82.8,
+      "left": -73,
+      "attrs": { "color": "red", "label": "SEIZURE" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledYellow",
+      "top": 82.8,
+      "left": 3.8,
+      "attrs": { "color": "yellow", "label": "FAULT" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledBlue",
+      "top": 226.8,
+      "left": 397.4,
+      "attrs": { "color": "blue", "label": "HEARTBEAT" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 225.05,
+      "left": -126.2,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 225.05,
+      "left": -49.4,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 225.05,
+      "left": 37,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 310.6,
+      "left": 392.75,
+      "rotate": 270,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 252,
+      "left": -142.2,
+      "attrs": { "volume": "0.3" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnSeizure",
+      "top": 387,
+      "left": -41.4,
+      "rotate": 90,
+      "attrs": { "color": "red", "label": "Seizure" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnAccelFail",
+      "top": 400.2,
+      "left": 29.4,
+      "rotate": 90,
+      "attrs": { "color": "yellow", "label": "Motion Fault" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnHeartFail",
+      "top": 361.4,
+      "left": 393.6,
+      "attrs": { "color": "blue", "label": "Heart Fault" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnReset",
+      "top": 367.8,
+      "left": -108.6,
+      "rotate": 90,
+      "attrs": { "color": "green", "label": "Acknowledge" }
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "mpu:VCC", "nucleo:3V3", "red", [] ],
+    [ "mpu:GND", "nucleo:GND.5", "black", [ "h-48", "v-67.28", "h-259.2", "v355.2" ] ],
+    [ "mpu:SDA", "nucleo:PB9", "green", [ "h-67.2", "v201.52" ] ],
+    [ "mpu:SCL", "nucleo:PB8", "blue", [ "h-67.2", "v201.52" ] ],
+    [ "mpu:AD0", "nucleo:GND.5", "black", [ "h-48", "v19.22", "h-240.45" ] ],
+    [ "oled1:VCC", "nucleo:3V3", "red", [] ],
+    [ "oled1:GND", "nucleo:GND.5", "black", [ "v-19.2", "h-48", "v345.6" ] ],
+    [ "oled1:SDA", "nucleo:PB9", "green", [ "v-19.2", "h163.27", "v278.4" ] ],
+    [ "oled1:SCL", "nucleo:PB8", "blue", [ "v-19.2", "h173.1", "v268.8" ] ],
+    [ "oled2:VCC", "nucleo:3V3", "red", [] ],
+    [ "oled2:GND", "nucleo:GND.5", "black", [ "v-19.2", "h-163.2", "v345.6" ] ],
+    [ "oled2:SDA", "nucleo:PB9", "green", [ "v-19.2", "h48.07", "v278.4" ] ],
+    [ "oled2:SCL", "nucleo:PB8", "blue", [ "v-19.2", "h57.9", "v268.8" ] ],
+    [ "heartRate:VCC", "nucleo:3V3", "red", [] ],
+    [ "heartRate:GND", "nucleo:GND.5", "black", [ "v9.6", "h-269.25" ] ],
+    [ "heartRate:SIG", "nucleo:PA0", "orange", [ "v19.2", "h-298" ] ],
+    [ "nucleo:PA5", "r1:1", "green", [] ],
+    [ "r1:2", "ledGreen:A", "green", [] ],
+    [ "ledGreen:C", "nucleo:GND.5", "black", [ "v67.2", "h278.35" ] ],
+    [ "nucleo:PA6", "r2:1", "red", [] ],
+    [ "r2:2", "ledRed:A", "red", [] ],
+    [ "ledRed:C", "nucleo:GND.5", "black", [ "v48", "h201.55" ] ],
+    [ "nucleo:PA7", "r3:1", "gold", [] ],
+    [ "r3:2", "ledYellow:A", "gold", [] ],
+    [ "ledYellow:C", "nucleo:GND.5", "black", [ "v38.4", "h124.75" ] ],
+    [ "r4:2", "ledBlue:A", "blue", [] ],
+    [ "ledBlue:C", "nucleo:GND.5", "black", [] ],
+    [ "buzzer:2", "nucleo:PA8", "purple", [] ],
+    [ "buzzer:1", "nucleo:GND.5", "black", [] ],
+    [ "btnSeizure:1.l", "nucleo:PA9", "red", [ "v-9.6", "h338.65" ] ],
+    [ "btnSeizure:2.l", "nucleo:GND.5", "black", [ "v-19.2", "h152.95" ] ],
+    [ "btnAccelFail:1.l", "nucleo:PA10", "gold", [] ],
+    [ "btnAccelFail:2.l", "nucleo:GND.5", "black", [ "v-9.6", "h76.15" ] ],
+    [ "btnHeartFail:1.l", "nucleo:PB6", "blue", [] ],
+    [ "btnHeartFail:2.l", "nucleo:GND.5", "black", [] ],
+    [ "btnReset:1.l", "nucleo:PB7", "green", [ "v-9.6", "h405.85" ] ],
+    [ "btnReset:2.l", "nucleo:GND.5", "black", [ "v-19.2", "h220.15" ] ],
+    [ "nucleo:D10", "r4:1", "blue", [ "h74.45", "v57.6" ] ]
+  ],
+  "dependencies": {}
+}
